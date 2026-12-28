@@ -20,7 +20,7 @@ import shutil
 
 # If you don't want to use your own data, we use the following example set,
 # see also the next code block in this example.
-from WORC.exampledata.datadownloader import download_HeadAndNeck
+from WORC.exampledata.datadownloader import download_WORCDatabase
 
 # Define the folder this script is in, so we can easily find the example data
 script_path = os.path.dirname(os.path.abspath(__file__))
@@ -53,11 +53,12 @@ def main():
     #
     #
     # You can skip this part if you use your own data.
-    # In the example, We will use open source data from the online XNAT platform
-    # at https://xnat.health-ri.nl/data/archive/projects/stwstrategyhn1. This dataset
-    # consists of CT scans of patients with Head and Neck tumors. We will download
-    # a subset of 20 patients in this folder. You can change this settings if you
-    # like
+    # In the example, We will use the Lipo dataset from the WORC database (https://doi.org/10.1101/2021.08.19.21262238),
+    # an open source data from the online XNAT platform
+    # at https://xnat.health-ri.nl/data/archive/projects/worc. This dataset
+    # from the WORC Database consists of MRI scans of patients with Lipomatous tumors.
+    # We will download a subset of 20 patients in this folder.
+    # You can change this settings if you like
 
     nsubjects = 20  # use "all" to download all patients
     # NOTE: already downloaded for classification, so simply set the data path
@@ -75,18 +76,18 @@ def main():
 
     # Identify our data structure: change the fields below accordingly
     # if you use your own data.
-    imagedatadir = os.path.join(data_path, 'stwstrategyhn1')
+    imagedatadir = os.path.join(data_path, 'worc')
     image_file_name = 'image.nii.gz'
-    segmentation_file_name = 'mask.nii.gz'
+    segmentation_file_name = 'segmentation.nii.gz'
 
     # File in which the labels (i.e. outcome you want to predict) is stated
     # Again, change this accordingly if you use your own data.
-    label_file = os.path.join(data_path, 'Examplefiles', 'pinfo_HN.csv')
+    label_file = os.path.join(data_path, 'Examplefiles', 'pinfo_Lipo.csv')
 
     # Name of the label you want to predict
     if modus == 'binary_classification':
         # Classification: predict a binary (0 or 1) label
-        label_name = ['imaginary_label_1']
+        label_name = ['Diagnosis']
 
     elif modus == 'regression':
         # Regression: predict a continuous label
@@ -94,14 +95,14 @@ def main():
 
     elif modus == 'multiclass_classification':
         # Multiclass classification: predict several mutually exclusive binaru labels together
-        label_name = ['imaginary_label_1', 'complement_label_1']
-
+        label_name = ['Diagnosis', 'complement_label_1']
+    
     # Determine whether we want to do a coarse quick experiment, or a full lengthy
     # one. Again, change this accordingly if you use your own data.
     coarse = True
 
     # Give your experiment a name
-    experiment_name = 'Example_STWStrategyHN_Regression'
+    experiment_name = 'Example_WORCDatabase_Lipo_Regression'
 
     # Instead of the default tempdir, let's but the temporary output in a subfolder
     # in the same folder as this script
@@ -135,7 +136,7 @@ def main():
     # Use features from classification to be quicker
     # Locate output folder
     classification_experiment_folder =\
-        os.path.join(outputfolder, 'WORC_Example_STWStrategyHN')
+        os.path.join(outputfolder, 'Example_WORCDatabase_Lipo')
     feature_files = glob.glob(os.path.join(classification_experiment_folder,
                                            'Features',
                                            'features_*.hdf5'))
@@ -151,7 +152,7 @@ def main():
     # Set the types of images WORC has to process. Used in fingerprinting
     # Valid quantitative types are ['CT', 'PET', 'Thermography', 'ADC']
     # Valid qualitative types are ['MRI', 'DWI', 'US']
-    experiment.set_image_types(['CT'])
+    experiment.set_image_types(['MRI'])
 
     # Use the standard workflow for binary classification
     if modus == 'classification':
@@ -163,7 +164,7 @@ def main():
     experiment.set_tmpdir(tmpdir)
 
     # Extra's
-    semantics_file = os.path.join(data_path, 'Examplefiles', 'semantics_HN.csv')
+    semantics_file = os.path.join(data_path, 'Examplefiles', 'semantics_Lipo.csv')
     experiment.semantics_from_this_file(semantics_file)
     experiment.add_evaluation()
     # experiment.add_config_overrides({'General':

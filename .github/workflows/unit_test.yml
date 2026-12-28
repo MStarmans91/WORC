@@ -56,25 +56,31 @@ jobs:
 
       - name: Debugging on Linux
         run: |
-            fastr trace /tmp/WORC_Example_STWStrategyHN/__sink_data__.json --sinks features_train_CT_0_predict --samples HN1331
-            fastr trace /tmp/WORC_Example_STWStrategyHN/__sink_data__.json --sinks classification --samples all
-            fastr trace /tmp/WORC_Example_STWStrategyHN/__sink_data__.json --sinks performance --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks config_CT_0_sink --samples id_0
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks config_classification_sink --samples id_0
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks features_train_CT_0_predict --samples HN1331
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks classification --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks performance --samples all
             fastr trace /tmp/GS/DEBUG_0/tmp/__sink_data__.json --sinks output --samples id_0__0000__0000
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-24.04'
 
       - name: Debugging on Windows
         run: |
-            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_STWStrategyHN\__sink_data__.json" --sinks features_train_CT_0_predict --samples HN1331
-            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_STWStrategyHN\__sink_data__.json" --sinks classification --samples all
-            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_STWStrategyHN\__sink_data__.json" --sinks performance --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_CT_0_sink --samples id_0
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_classification_sink --samples id_0
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks features_train_CT_0_predict --samples HN1331
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks classification --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks performance --samples all
             fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\GS\DEBUG_0\tmp\__sink_data__.json" --sinks output --samples id_0__0000__0000
         if: matrix.os == 'windows-latest'
 
       - name: Debugging on MaxOSX
         run: |
-            fastr trace WORCTutorial/WORC_Example_STWStrategyHN/__sink_data__.json --sinks features_train_CT_0_predict --samples HN1331
-            fastr trace WORCTutorial/WORC_Example_STWStrategyHN/__sink_data__.json --sinks classification --samples all
-            fastr trace WORCTutorial/WORC_Example_STWStrategyHN/__sink_data__.json --sinks performance --samples all
+            fastr trace WORCTutorial/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks config_CT_0_sink --samples id_0
+            fastr trace WORCTutorial/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks config_classification_sink --samples id_0
+            fastr trace WORCTutorial/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks features_train_CT_0_predict --samples HN1331
+            fastr trace WORCTutorial/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks classification --samples all
+            fastr trace WORCTutorial/WORC_Example_WORCDatabase_Lipo/__sink_data__.json --sinks performance --samples all
             # fastr trace WORCTutorial/GS/DEBUG_0/tmp/__sink_data__.json --sinks output --samples id_0__0000__0000 # Skipped due to varying tmp folder
         if: matrix.os == 'macos-latest'
 
@@ -82,20 +88,20 @@ jobs:
         run: |
             rm -r /tmp/GS/DEBUG_0
             python WORC/tests/WORCTutorialSimple_unittest_regression.py
-            fastr trace /tmp/WORC_Example_STWStrategyHN_Regression/__sink_data__.json --sinks classification --samples all
-            fastr trace /tmp/WORC_Example_STWStrategyHN_Regression/__sink_data__.json --sinks performance --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo_Regression/__sink_data__.json --sinks classification --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo_Regression/__sink_data__.json --sinks performance --samples all
             fastr trace /tmp/GS/DEBUG_0/tmp/__sink_data__.json --sinks output --samples id_0__0000__0000
         env:
           WORCDEBUG: true
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-24.04'
         
       - name: Run additional tests for multiclass on Linux
         run: |
             rm -r /tmp/GS/DEBUG_0
             python WORC/tests/WORCTutorialSimple_unittest_multiclass.py
-            fastr trace /tmp/WORC_Example_STWStrategyHN_Multiclass/__sink_data__.json --sinks classification --samples all
-            fastr trace /tmp/WORC_Example_STWStrategyHN_Multiclass/__sink_data__.json --sinks performance --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo_Multiclass/__sink_data__.json --sinks classification --samples all
+            fastr trace /tmp/WORC_Example_WORCDatabase_Lipo_Multiclass/__sink_data__.json --sinks performance --samples all
             fastr trace /tmp/GS/DEBUG_0/tmp/__sink_data__.json --sinks output --samples id_0__0000__0000
         env:
           WORCDEBUG: true
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-24.04'
