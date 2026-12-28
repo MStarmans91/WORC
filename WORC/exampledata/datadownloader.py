@@ -117,7 +117,7 @@ def download_project(project_name, xnat_url, datafolder, nsubjects='all',
         downloaded_subjects_counter = 0
         for s in range(0, subjects_len):
             s = project.subjects[s]
-            if dataset is not 'all':
+            if dataset != 'all':
                 # Check if patient belongs to required dataset
                 subject_dataset = s.fields['dataset']
                 if subject_dataset != dataset:
