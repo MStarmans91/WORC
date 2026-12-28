@@ -55,7 +55,7 @@ class Fingerprinter(object):
         config.read(self.configuration)
 
         # If WindowsCharacterlimitHack is enabled, manually check which images or features should be used
-        if config['General']['WindowsCharacterLimitHack'] or config['General']['WindowsCharacterLimitHack'] == "True":
+        if config['General']['WindowsCharacterLimitHack'] == True or config['General']['WindowsCharacterLimitHack'] == "True":
             print("[INFO] Applying Windows Character Limit hack to check which input images / segmentations / features to take.")
             tempfolder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(self.configuration))))
             if config['Fingerprinting']['inputtype'] == 'images':
@@ -208,4 +208,5 @@ class Fingerprinter(object):
         else:
             raise WORCValueError(f'Type {type} is not valid for fingeprinting. Should be one of ["classification", "images"].')
 
+        print("[INFO] Done performing fingerprinting.")
         return config

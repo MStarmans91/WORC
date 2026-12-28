@@ -32,7 +32,7 @@ def plot_boxplot_features(features, label_data, config, output_zip,
     config = config_io.load_config(config)
 
     # If WindowsCharacterlimitHack is enabled, manually check which images or features should be used
-    if config['General']['WindowsCharacterLimitHack'] or config['General']['WindowsCharacterLimitHack'] == "True":
+    if config['General']['WindowsCharacterLimitHack'] == True or config['General']['WindowsCharacterLimitHack'] == "True":
         print("[INFO] Applying Windows Character Limit hack to check which input features to take.")
         searchstrings = ["featureconverter_train*", "features_train*"]
         searchfilename = "feat_out_0.hdf5"
