@@ -6,6 +6,26 @@ All notable changes to this project will be documented in this file.
 The format is based on `Keep a Changelog <http://keepachangelog.com/>`_
 and this project adheres to `Semantic Versioning <http://semver.org/>`_
 
+
+3.7.2 - Unreleased
+------------------
+
+The public dataset previously used in all tests, stwstrategyhn1 on https://xnat.health-ri.nl/, has been deleted. The WORC tutorial
+and related functions have been adjusted to instead use the Lipo dataset of the WORC database. 
+
+Added
+~~~~~
+- Preflightcheck validator for when number of image types set does not match number 
+  of image types actually provided.
+
+Fixed
+~~~~~
+- Checking for certain attributes in the Preflightcheck.
+
+Changed
+~~~~~~~
+- Datadownloaders for example data changes to the WORC Database.
+
 3.7.1 - 13-02-2026
 ------------------
 

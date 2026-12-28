@@ -95,6 +95,18 @@ class MinSubjectsValidator(AbstractValidator):
         if simpleworc._num_subjects < min_subjects:
             raise ae.WORCValueError(f'Less than {min_subjects} subjects (you have {simpleworc._num_subjects}) will probably make WORC crash due to a split in the test/validation set having only one subject. Use at least {min_subjects} subjects or more.')
 
+class NumImageTypesValidator(AbstractValidator):
+    # Check if the number of image types set is equal to the actual number of images per patient provided
+    def _validate(self, simpleworc, *args, **kwargs):
+        if getattr(simpleworc, 'images_train', None):
+            nmod = len(simpleworc.images_train)
+        elif getattr(simpleworc, '_images_train', None):
+            nmod = len(simpleworc._images_train)
+        else:
+            nmod = len(simpleworc.features_train)
+
+        if nmod != len(simpleworc._image_types):
+            raise ae.WORCValueError(f'Number of provided modalities in images or features {nmod} is not equal to the number you provided in set_image_types {len(simpleworc._image_types)}).')
 
 # class EvaluateValidator(AbstractValidator):
 #     def _validate(self, simpleworc, *args, **kwargs):
@@ -199,7 +211,8 @@ class ValidatorsFactory:
             SimpleValidator(),
             MinSubjectsValidator(),
             SamplesWarning(),
-            InvalidLabelsValidator()
+            InvalidLabelsValidator(),
+            NumImageTypesValidator()
         ]
 
 
