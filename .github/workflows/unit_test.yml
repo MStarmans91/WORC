@@ -66,17 +66,17 @@ jobs:
             fastr trace /tmp/GS/DEBUG_0/tmp/__sink_data__.json --sinks output --samples id_0__0000__0000
         if: matrix.os == 'ubuntu-24.04'
 
-      # - name: Debugging on Windows
-      #   run: |
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --samples
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_MRI_0_sink --samples all
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_classification_sink --samples all
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks features_train_MRI_0_predict --samples Lipo-007
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks classification --samples all
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks performance --samples all
-      #       fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\GS\DEBUG_0\tmp\__sink_data__.json" --sinks output --samples id_0__0000__0000
-      #   if: matrix.os == 'windows-latest'
+      - name: Debugging on Windows
+        run: |
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --samples
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_MRI_0_sink --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks config_classification_sink --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks features_train_MRI_0_predict --samples Lipo-007
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks classification --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\WORC_Example_WORCDatabase_Lipo\__sink_data__.json" --sinks performance --samples all
+            fastr trace "C:\Users\RUNNER~1\AppData\Local\Temp\GS\DEBUG_0\tmp\__sink_data__.json" --sinks output --samples id_0__0000__0000
+        if: matrix.os == 'windows-latest'
 
       - name: Debugging on MaxOSX
         run: |

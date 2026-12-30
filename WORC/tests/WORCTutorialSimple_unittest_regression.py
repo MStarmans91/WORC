@@ -141,7 +141,7 @@ def main():
     feature_files = glob.glob(os.path.join(classification_experiment_folder,
                                            'Features',
                                            'features_*.hdf5'))
-    features_train = {os.path.splitext(os.path.basename(f))[0].split('CT_0_')[1]: f for f in feature_files}
+    features_train = {os.path.splitext(os.path.basename(f))[0].split('MRI_0_')[1]: f for f in feature_files}
     print(f"Setting {features_train} as feature files from {classification_experiment_folder}")
     experiment.features_train.append(features_train)
 
