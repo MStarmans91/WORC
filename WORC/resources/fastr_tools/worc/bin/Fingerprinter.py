@@ -82,11 +82,15 @@ def main():
     with open(args.conf_out, 'w') as configfile:
         conf_out.write(configfile)
 
+    print(f"[INFO] Fingerprinting file saved to {configfile}")
+
     # Save output also for PyRadiomics if required
     if args.conf_out_pyradiomics:
         config_pyradiomics = io.convert_config_pyradiomics(conf_out)
         with open(args.conf_out_pyradiomics, 'w') as file:
             yaml.safe_dump(config_pyradiomics, file)
+
+        print(f"[INFO] Fingerprinting file saved to {config_pyradiomics}")
 
 
 if __name__ == '__main__':
