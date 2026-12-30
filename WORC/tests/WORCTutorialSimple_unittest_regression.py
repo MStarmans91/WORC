@@ -63,6 +63,7 @@ def main():
     nsubjects = 20  # use "all" to download all patients
     # NOTE: already downloaded for classification, so simply set the data path
     if 'runner' in script_path:
+        # Github actions
         data_path = '/home/runner/work/WORC/WORC/WORCTutorial/Data'
     elif '/home/martijn' in script_path:
         data_path = '/home/martijn/git/WORCTutorial/Data'
@@ -136,7 +137,7 @@ def main():
     # Use features from classification to be quicker
     # Locate output folder
     classification_experiment_folder =\
-        os.path.join(outputfolder, 'Example_WORCDatabase_Lipo')
+        os.path.join(outputfolder, 'WORC_Example_WORCDatabase_Lipo')
     feature_files = glob.glob(os.path.join(classification_experiment_folder,
                                            'Features',
                                            'features_*.hdf5'))

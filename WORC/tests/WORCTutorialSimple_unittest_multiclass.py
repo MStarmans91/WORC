@@ -135,7 +135,7 @@ def main():
     # Use features from classification to be quicker
     # Locate output folder
     classification_experiment_folder =\
-        os.path.join(outputfolder, 'Example_WORCDatabase_Lipo')
+        os.path.join(outputfolder, 'WORC_Example_WORCDatabase_Lipo')
 
     feature_files = glob.glob(os.path.join(classification_experiment_folder,
                                            'Features',
